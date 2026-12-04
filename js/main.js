@@ -41,6 +41,22 @@
     setTimeout(() => { svcImg.src = li.dataset.img; svcImg.style.opacity = 1; }, 200);
   }));
   if (svcItems[0]) svcItems[0].classList.add('on');
+  // small photo next to each service (shown on phones)
+  svcItems.forEach(li => {
+    const t = document.createElement('img');
+    t.className = 'svc-thumb'; t.src = li.dataset.img; t.alt = ''; t.loading = 'lazy';
+    li.querySelector('a').appendChild(t);
+  });
+
+  // phone bottom bar: show after the hero, hide over the contact form
+  const mbar = $('#mbar'), heroEl = $('.hero'), contactEl = $('#contact');
+  const barState = () => {
+    const pastHero = heroEl.getBoundingClientRect().bottom < 80;
+    const atContact = contactEl.getBoundingClientRect().top < innerHeight * 0.85;
+    mbar.classList.toggle('show', pastHero && !atContact);
+  };
+  barState();
+  addEventListener('scroll', barState, { passive: true });
 
   // gallery filters
   const items = $$('.g-item');
@@ -94,10 +110,11 @@
     tx = null;
   });
 
-  // booking form -> copy message + open Instagram DM
+  // booking form -> WhatsApp (prefilled) or Instagram DM (copied)
   const form = $('#bookForm'), note = $('#formNote');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    const via = (e.submitter && e.submitter.dataset.via) || 'wa';
     const d = new FormData(form);
     const name = (d.get('name') || '').trim();
     if (!name) { note.textContent = 'Please enter your name.'; form.name.focus(); return; }
@@ -109,6 +126,11 @@
       'Events: ' + (d.getAll('events').join(', ') || 'Not sure yet'),
       (d.get('msg') || '').trim()
     ].filter(Boolean).join('\n');
+    if (via === 'wa') {
+      note.textContent = 'Opening WhatsApp with your message…';
+      window.open('https://wa.me/17708782506?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      return;
+    }
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch (_) {}
     note.textContent = copied
