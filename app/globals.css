@@ -138,8 +138,11 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 .big-quote { font-weight: 400; font-size: clamp(1.9rem, 4.3vw, 3.7rem); line-height: 1.12; letter-spacing: -.04em; max-width: 1080px; margin-left: auto; text-align: right; }
 .big-quote em { font-size: 1.12em; }
 .about-card { display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: end; margin: 90px 0 0 8%; max-width: 860px; }
-.about-img { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3.4; }
-.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-img { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; }
+.about-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.about-photo figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; font-size: .9rem; }
+.about-photo figcaption strong { font-weight: 500; }
+.about-photo figcaption span { color: var(--muted); font-size: .82rem; }
 .about-copy p { margin-bottom: 14px; color: var(--ink-2); }
 .about-copy em { font-size: 1.15em; }
 
@@ -394,7 +397,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 
   .big-quote { text-align: left; font-size: 1.95rem; }
   .about-card { grid-template-columns: 1fr; margin: 50px 0 0; gap: 24px; }
-  .about-img { aspect-ratio: 4 / 4.4; }
+  .about-img { aspect-ratio: 4 / 5; }
   .ticker { margin-top: 60px; }
   .ticker span { padding-right: 34px; font-size: .98rem; }
 

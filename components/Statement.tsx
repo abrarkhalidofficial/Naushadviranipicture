@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { thumb, WA_BOOK } from '@/lib/site';
+import { asset, WA_BOOK } from '@/lib/site';
 import Marquee from './Marquee';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,8 +23,8 @@ export default function Statement() {
         opacity: 1, stagger: 0.08, ease: 'none',
         scrollTrigger: { trigger: '.big-quote', start: 'top 80%', end: 'bottom 45%', scrub: true },
       });
-      gsap.fromTo('.about-img img', { yPercent: -12, scale: 1.2 }, {
-        yPercent: 12, scale: 1.2, ease: 'none',
+      gsap.fromTo('.about-img img', { yPercent: -5, scale: 1.12 }, {
+        yPercent: 5, scale: 1.12, ease: 'none',
         scrollTrigger: { trigger: '.about-card', start: 'top bottom', end: 'bottom top', scrub: true },
       });
       gsap.from('.about-card', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about-card', start: 'top 85%' } });
@@ -44,7 +44,10 @@ export default function Statement() {
       </h2>
 
       <div className="about-card">
-        <div className="about-img" data-cursor="Hello"><img src={thumb(57)} alt="Groom portrait by the window" loading="lazy" /></div>
+        <figure className="about-photo">
+          <div className="about-img" data-cursor="Hello"><img src={asset('/images/about/naushad-virani.jpg')} alt="Naushad Virani, wedding photographer" loading="lazy" /></div>
+          <figcaption><strong>Naushad Virani</strong><span>Photographer</span></figcaption>
+        </figure>
         <div className="about-copy">
           <p>Every frame we make is more than a picture. It is the quiet before <em>Qubool Hai</em>, the dupatta reveal, the hugs after, and the dance floor at midnight, captured honestly, without stiff poses or rushing.</p>
           <p className="muted">Every photo is delivered in colour and in black &amp; white.</p>
