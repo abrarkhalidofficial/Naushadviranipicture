@@ -3,14 +3,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // year
   $('#year').textContent = new Date().getFullYear();
 
-  // nav: solid on scroll + mobile menu
-  const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  // mobile menu
   const burger = $('#burger');
   burger.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
@@ -28,13 +23,24 @@
     slides[si].classList.remove('active');
     si = (si + 1) % slides.length;
     slides[si].classList.add('active');
-  }, 5500);
+  }, 6000);
 
   // reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.12 });
   $$('.reveal').forEach(el => io.observe(el));
+
+  // services list: hover swaps preview photo
+  const svcImg = $('#svcImg');
+  const svcItems = $$('.svc-list li');
+  svcItems.forEach(li => li.addEventListener('mouseenter', () => {
+    svcItems.forEach(x => x.classList.toggle('on', x === li));
+    if (svcImg.getAttribute('src') === li.dataset.img) return;
+    svcImg.style.opacity = 0;
+    setTimeout(() => { svcImg.src = li.dataset.img; svcImg.style.opacity = 1; }, 200);
+  }));
+  if (svcItems[0]) svcItems[0].classList.add('on');
 
   // gallery filters
   const items = $$('.g-item');
@@ -44,7 +50,7 @@
     items.forEach(it => it.classList.toggle('hide', f !== 'all' && !it.dataset.cat.split(' ').includes(f)));
   }
   filters.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-  $$('.event-card').forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
+  $$('[data-filter]').forEach(a => { if (!a.classList.contains('filter')) a.addEventListener('click', () => applyFilter(a.dataset.filter)); });
 
   // lightbox
   const lb = $('#lightbox'), lbImg = $('.lb-img', lb), lbCount = $('.lb-count', lb);
@@ -56,7 +62,7 @@
     const img = new Image();
     img.onload = () => { lbImg.src = img.src; lbImg.alt = a.querySelector('img').alt; lbImg.style.opacity = 1; };
     img.src = a.getAttribute('href');
-    lbCount.textContent = (idx + 1) + ' / ' + list.length;
+    lbCount.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
   }
   function open(a) {
     list = items.filter(it => !it.classList.contains('hide')).map(it => it.querySelector('a'));
@@ -95,13 +101,12 @@
     const d = new FormData(form);
     const name = (d.get('name') || '').trim();
     if (!name) { note.textContent = 'Please enter your name.'; form.name.focus(); return; }
-    const events = d.getAll('events').join(', ') || 'Not sure yet';
     const text = [
       'Hi Naushad Virani Pictures! I would like to check availability.',
       'Name: ' + name,
       'Date: ' + (d.get('date') || 'TBD'),
       'Venue: ' + ((d.get('venue') || '').trim() || 'TBD'),
-      'Events: ' + events,
+      'Events: ' + (d.getAll('events').join(', ') || 'Not sure yet'),
       (d.get('msg') || '').trim()
     ].filter(Boolean).join('\n');
     let copied = false;

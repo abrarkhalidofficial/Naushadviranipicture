@@ -17,7 +17,7 @@ git push
 
 ## Folders
 - `index.html` – all page sections (hero, about, events, services, portfolio, process, FAQ, Instagram, contact)
-- `css/style.css` – design (maroon / gold / ivory)
+- `css/style.css` – design (clean editorial: off-white, black, gold accent)
 - `js/main.js` – slideshow, gallery filter, lightbox, booking form
 - `images/full/` – big photos (max 1800px) opened in the lightbox
 - `images/thumbs/` – small photos (max 720px) shown on the page
