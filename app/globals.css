@@ -500,6 +500,9 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 .rv-cta h3 em { color: var(--gold-l); }
 .rv-cta-text { color: #b4b2ac; font-size: .94rem; max-width: 380px; }
 .rv-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rv-many { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 14px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.rv-many > .rv-card { flex: 0 0 min(400px, 84vw); scroll-snap-align: start; }
+.rv-many > .rv-cta { order: 99; }
 @media (max-width: 899px) {
   .rv-head { flex-direction: column; align-items: flex-start; margin-bottom: 34px; }
   .rv-grid { grid-template-columns: 1fr; }

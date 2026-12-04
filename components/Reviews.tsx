@@ -38,7 +38,8 @@ export default function Reviews() {
         <p className="rv-sub">Real messages, shared as they were sent to us.</p>
       </div>
 
-      <div className="rv-grid">
+      {/* 1-2 reviews: side by side with the invite card. 3 or more: a swipeable row of reviews. */}
+      <div className={REVIEWS.length >= 3 ? 'rv-grid rv-many' : 'rv-grid'}>
         {REVIEWS.map((r, i) => (
           <motion.figure key={i} className="rv-card"
             initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }}
