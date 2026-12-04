@@ -2,10 +2,10 @@
 
 Website for **Naushad Virani Pictures**, desi wedding photographer (Nikah, Mehndi, Baraat, Walima, white weddings).
 
-Live: https://abrarkhalidofficial.github.io/Naushadviranipicture/
+Built with Next.js, GSAP, Lenis, Motion and Three.js. Hosted on Vercel.
 
 ## How it goes live
-GitHub Pages publishes the `main` branch automatically. Any commit you push to `main` is live in 1-2 minutes:
+Vercel is connected to this repo. Every commit pushed to `main` is built and live in 1-2 minutes:
 
 ```
 git add .
@@ -13,17 +13,31 @@ git commit -m "Update website"
 git push
 ```
 
-(Or in GitHub Desktop: write a summary → **Commit to main** → **Push origin**.)
+(Or in GitHub Desktop: write a summary, **Commit to main**, then **Push origin**.)
+
+## Run it on your computer
+```
+npm install
+npm run dev
+```
+Then open http://localhost:3000
 
 ## Folders
-- `index.html` – all page sections (hero, about, events, services, portfolio, process, FAQ, Instagram, contact)
-- `css/style.css` – design (clean editorial: off-white, black, gold accent)
-- `js/main.js` – slideshow, gallery filter, lightbox, booking form
-- `images/full/` – big photos (max 1800px) opened in the lightbox
-- `images/thumbs/` – small photos (max 720px) shown on the page
+- `app/` - page layout, fonts and all styles (`globals.css`)
+- `components/` - one file per section (Hero, Work, Services, Pricing, Gallery, Booking, Footer...)
+- `lib/site.ts` - WhatsApp number, Instagram links and photo helpers
+- `data/gallery.json` - list of portfolio photos and their categories
+- `public/images/full/` - big photos (about 1800px) opened in the lightbox
+- `public/images/thumbs/` - small photos (about 720px) shown on the page
 
-## Add a photo to the gallery
-1. Save it as `nvp-61.jpg` in `images/full/` (about 1800px) and a smaller copy in `images/thumbs/` (about 720px).
-2. Copy one `<figure class="g-item" ...>` line inside `<div class="gallery">` in `index.html`, change the file name, and set `data-cat` to `nikah`, `mehndi`, `white` and/or `details`.
+## Change prices
+Edit the `PLANS` list at the top of `components/Pricing.tsx`, then commit and push.
+
+## Add a photo to the portfolio
+1. Save it as `nvp-61.jpg` in `public/images/full/` (about 1800px) and a smaller copy with the same name in `public/images/thumbs/` (about 720px).
+2. Add a line to `data/gallery.json`, for example
+   `{ "id": 61, "file": "nvp-61.jpg", "w": 1200, "h": 1800, "cats": ["nikah"] }`
+   Categories: `nikah`, `mehndi`, `white`, `details`.
+3. Commit and push. Vercel updates the site by itself.
 
 Use only photos the couple has agreed can be shown publicly.
