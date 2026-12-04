@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { WA, IG_DM } from '@/lib/site';
 import { WaIcon, IgIcon } from './Booking';
 import Magnetic from './Magnetic';
+import Marquee from './Marquee';
 
 type Review = {
   /** Shown under the chat. Use the client's name only with their permission. */
@@ -24,6 +25,18 @@ const REVIEWS: Review[] = [
   },
 ];
 
+// What we promise every couple (our own words, not client quotes).
+const PROMISES = [
+  'Two photographers on your wedding day',
+  'Every photo hand-edited',
+  'Colour and black & white',
+  'Candid moments, no stiff poses',
+  'Premium 20-sheet wedding albums',
+  'Mehndi, Nikah, Baraat & Walima',
+  'Calm, friendly and on time',
+  'Based in Atlanta, ready to travel',
+];
+
 const ease = [0.22, 1, 0.36, 1] as any;
 const REVIEW_MSG = `${WA}?text=${encodeURIComponent("Hi Naushad Virani Pictures! Here is my review: ")}`;
 
@@ -36,6 +49,15 @@ export default function Reviews() {
           <h2 className="title">In our clients'<br /><em>own words</em></h2>
         </div>
         <p className="rv-sub">Real messages, shared as they were sent to us.</p>
+      </div>
+
+      <div className="rv-promise">
+        <Marquee speed={45}>
+          {PROMISES.map((t) => <span key={t} className="rv-pill"><i>✦</i>{t}</span>)}
+        </Marquee>
+        <Marquee speed={-35}>
+          {[...PROMISES].reverse().map((t) => <span key={t} className="rv-pill rv-pill-dark"><i>✦</i>{t}</span>)}
+        </Marquee>
       </div>
 
       {/* 1-2 reviews: side by side with the invite card. 3 or more: a swipeable row of reviews. */}
