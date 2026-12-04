@@ -11,6 +11,7 @@ import Gallery from '@/components/Gallery';
 import Journey from '@/components/Journey';
 import Faq from '@/components/Faq';
 import Pricing from '@/components/Pricing';
+import Reviews from '@/components/Reviews';
 import Ring from '@/components/Ring';
 import Booking from '@/components/Booking';
 import Footer from '@/components/Footer';
@@ -33,6 +34,7 @@ export default function Home() {
         <Gallery />
         <Journey />
         <Pricing />
+        <Reviews />
         <Faq />
         <Ring />
         <Booking />

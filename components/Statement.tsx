@@ -2,7 +2,9 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { asset, WA_BOOK } from '@/lib/site';
+import { asset, WA_BOOK, IG, HANDLE } from '@/lib/site';
+import { WaIcon, IgIcon } from './Booking';
+import Magnetic from './Magnetic';
 import Marquee from './Marquee';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,11 +25,12 @@ export default function Statement() {
         opacity: 1, stagger: 0.08, ease: 'none',
         scrollTrigger: { trigger: '.big-quote', start: 'top 80%', end: 'bottom 45%', scrub: true },
       });
-      gsap.fromTo('.about-img img', { yPercent: -5, scale: 1.12 }, {
-        yPercent: 5, scale: 1.12, ease: 'none',
-        scrollTrigger: { trigger: '.about-card', start: 'top bottom', end: 'bottom top', scrub: true },
+      // whole photo is always visible: reveal it, never crop it
+      gsap.fromTo('.about-img', { clipPath: 'inset(12% 12% 12% 12% round 22px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 22px)', ease: 'expo.out', duration: 1.6,
+        scrollTrigger: { trigger: '.about-card', start: 'top 80%' },
       });
-      gsap.from('.about-card', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about-card', start: 'top 85%' } });
+      gsap.from('.about-copy > *', { y: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.about-card', start: 'top 75%' } });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -45,13 +48,24 @@ export default function Statement() {
 
       <div className="about-card">
         <figure className="about-photo">
-          <div className="about-img" data-cursor="Hello"><img src={asset('/images/about/naushad-virani.jpg')} alt="Naushad Virani, wedding photographer" loading="lazy" /></div>
-          <figcaption><strong>Naushad Virani</strong><span>Photographer</span></figcaption>
+          <div className="about-img" data-cursor="Hello">
+            <img src={asset('/images/about/naushad-virani.jpg')} alt="Naushad Virani, wedding photographer" loading="lazy" />
+          </div>
+          <figcaption><strong>Naushad Virani</strong><span>Lead photographer</span></figcaption>
         </figure>
         <div className="about-copy">
+          <p className="label"><span className="dot" />Meet the photographer</p>
+          <h3 className="about-title">Hi, I'm <em>Naushad Virani</em></h3>
           <p>Every frame we make is more than a picture. It is the quiet before <em>Qubool Hai</em>, the dupatta reveal, the hugs after, and the dance floor at midnight, captured honestly, without stiff poses or rushing.</p>
-          <p className="muted">Every photo is delivered in colour and in black &amp; white.</p>
-          <a href={WA_BOOK} target="_blank" rel="noopener" className="text-link">Let's chat on WhatsApp <span>↗</span></a>
+          <ul className="about-chips">
+            <li>Based in Atlanta</li>
+            <li>Nikah to Walima</li>
+            <li>Colour &amp; B/W</li>
+          </ul>
+          <div className="about-actions">
+            <Magnetic><a href={WA_BOOK} target="_blank" rel="noopener" className="btn-wa"><WaIcon /><span>Let's chat on WhatsApp</span></a></Magnetic>
+            <Magnetic><a href={IG} target="_blank" rel="noopener" className="about-ig"><IgIcon /><span>{HANDLE}</span></a></Magnetic>
+          </div>
         </div>
       </div>
 

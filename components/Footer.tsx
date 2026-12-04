@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="foot-cols">
         <div><p className="foot-h">WhatsApp</p><a href={WA} target="_blank" rel="noopener">{PHONE_DISPLAY}</a></div>
         <div><p className="foot-h">Instagram</p><a href={IG} target="_blank" rel="noopener">{HANDLE}</a><a href={IG_DM} target="_blank" rel="noopener">DM “BOOK”</a></div>
-        <div><p className="foot-h">Menu</p><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+        <div><p className="foot-h">Menu</p><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
         <div><p className="foot-h">Back to top</p><a href="#top">↑ Top</a><p className="foot-copy">© {new Date().getFullYear()} Naushad Virani Pictures</p></div>
       </div>
       <p className="giant" aria-label="Naushad Virani">
