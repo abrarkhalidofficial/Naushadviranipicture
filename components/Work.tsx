@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { thumb } from '@/lib/site';
+import { thumb, full } from '@/lib/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +35,8 @@ export default function Work() {
           scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
         });
       });
+      gsap.fromTo('.wk-word', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), scrub: true } });
+      gsap.fromTo('.wk-bg img', { scale: 1.25, xPercent: -4 }, { scale: 1.25, xPercent: 4, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), scrub: true } });
       gsap.to('.wk-progress span', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), scrub: true } });
     });
     return () => mm.revert();
@@ -42,9 +44,11 @@ export default function Work() {
 
   return (
     <section className="work" id="work" ref={root}>
+      <div className="wk-bg" aria-hidden="true"><img src={full(31)} alt="" /></div>
+      <p className="wk-word" aria-hidden="true">Our Work · Our Work</p>
       <div className="wk-track" ref={track}>
         <div className="wk-intro">
-          <p className="label"><span className="dot" />Selected work</p>
+          <p className="label light"><span className="dot" />Selected work</p>
           <h2 className="title">Every wedding is a film,<br /><em>we just press record.</em></h2>
           <p className="muted">Scroll to walk through a few of our favourite frames.</p>
           <span className="swipe-hint">Swipe <i>→</i></span>
