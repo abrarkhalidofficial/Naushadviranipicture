@@ -6,7 +6,8 @@ import Magnetic from './Magnetic';
 
 const QA = [
   ['How far in advance should we book?', 'As early as you can. 2027 dates are open now and popular wedding weekends go first.'],
-  ['Which events do you photograph?', 'Nikah, Mehndi, Baraat, Walima and white weddings, plus engagements, baby showers and other family events.'],
+  ['Which events do you photograph?', 'Weddings of every culture (Nikah, Hindu, Sikh, Christian, civil and interfaith), Mehndi, Haldi, Sangeet, engagements, receptions, baby showers, gender reveals, Aqiqah, birthdays, anniversaries, and festivals like Eid and Diwali.'],
+  ['Do you know our traditions?', 'Yes. Tell us about your rituals and the moments that matter most to your family, and we will plan the shot list around them.'],
   ['Do we get black & white photos too?', 'Yes. Every photo is delivered in both colour and black & white.'],
   ['Do you travel for weddings?', 'Yes. Send us your venue and dates and travel will be included in your quotation.'],
   ['How do we book a date?', `Message us on WhatsApp at ${PHONE_DISPLAY}, use the form below, or DM “BOOK” on Instagram. We reply with availability and a quotation.`],

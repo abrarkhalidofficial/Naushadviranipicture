@@ -4,10 +4,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { full, WA, WA_BOOK, WA_NUMBER, IG_DM, PHONE_DISPLAY } from '@/lib/site';
 import Magnetic from './Magnetic';
+import { FORM_EVENTS } from '@/lib/events';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EVENTS = ['Nikah', 'Mehndi', 'Baraat', 'Walima', 'White wedding', 'Other'];
 
 const WaIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" /></svg>
@@ -78,7 +78,7 @@ export default function Booking() {
             </div>
             <p className="book-number">or call / text <a href={WA} target="_blank" rel="noopener">{PHONE_DISPLAY}</a></p>
             <ul className="book-points">
-              <li>Nikah · Mehndi · Baraat · Walima</li>
+              <li>Weddings &amp; events of every culture</li>
               <li>Colour + black &amp; white</li>
               <li>Available for travel</li>
             </ul>
@@ -88,16 +88,21 @@ export default function Booking() {
             <p className="form-title">Send your details <em>in 30 seconds</em></p>
             <div className="row2">
               <label>Your name<input name="name" required placeholder="Full name" autoComplete="name" /></label>
-              <label>Wedding date<input name="date" type="date" /></label>
+              <label>Event date<input name="date" type="date" /></label>
             </div>
             <label>Venue / city<input name="venue" placeholder="Venue or city" /></label>
             <fieldset>
-              <legend>Events</legend>
-              {EVENTS.map((ev) => (
-                <label className="chip" key={ev}><input type="checkbox" name="events" value={ev} /><span>{ev}</span></label>
+              <legend>Events (pick all that apply)</legend>
+              {FORM_EVENTS.map((g) => (
+                <div className="chip-group" key={g.title}>
+                  <p className="chip-group-title">{g.title}</p>
+                  {g.items.map((ev) => (
+                    <label className="chip" key={ev}><input type="checkbox" name="events" value={ev} /><span>{ev}</span></label>
+                  ))}
+                </div>
               ))}
             </fieldset>
-            <label>Message<textarea name="msg" rows={2} placeholder="Tell us a little about your day" /></label>
+            <label>Message<textarea name="msg" rows={2} placeholder="Tell us about your celebration and traditions" /></label>
             <button type="submit" className="send-wa" data-via="wa"><WaIcon /> Send on WhatsApp</button>
             <button type="submit" className="form-alt" data-via="ig">or send on Instagram</button>
             <p className="form-note" role="status">{note}</p>

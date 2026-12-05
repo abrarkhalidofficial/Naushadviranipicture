@@ -32,7 +32,8 @@ const PROMISES = [
   'Colour and black & white',
   'Candid moments, no stiff poses',
   'Premium 20-sheet wedding albums',
-  'Mehndi, Nikah, Baraat & Walima',
+  'Weddings of every culture',
+  'Baby showers, Eid & Diwali',
   'Calm, friendly and on time',
   'Based in Atlanta, ready to travel',
 ];

@@ -7,12 +7,12 @@ const sans = Inter_Tight({ subsets: ['latin'], weight: ['300', '400', '500', '60
 const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Naushad Virani Pictures | Desi Wedding Photographer',
-  description: 'Naushad Virani Pictures: desi wedding photography for Nikah, Mehndi, Baraat, Walima and white weddings. Every story told like a film. Now booking 2027.',
+  title: 'Naushad Virani Pictures | Wedding & Event Photographer',
+  description: 'Naushad Virani Pictures: wedding and event photography for every culture. Nikah, Hindu, Sikh, Christian and civil weddings, Mehndi, Sangeet, baby showers, Eid, Diwali and more. Now booking 2027.',
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    title: 'Naushad Virani Pictures | Desi Wedding Photographer',
-    description: 'Nikah · Mehndi · Baraat · Walima · White weddings. Now booking 2027.',
+    title: 'Naushad Virani Pictures | Wedding & Event Photographer',
+    description: 'Weddings and events of every culture. Now booking 2027.',
     images: ['/images/full/nvp-04.jpg'],
     type: 'website',
   },

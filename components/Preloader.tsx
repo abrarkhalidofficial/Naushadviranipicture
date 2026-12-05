@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { markReady } from '@/lib/motion';
 import { getLenis } from '@/lib/motion';
 
-const WORDS = ['Nikah', 'Mehndi', 'Baraat', 'Walima', 'Forever'];
+const WORDS = ['Weddings', 'Mehndi', 'Sangeet', 'Eid', 'Diwali', 'Forever'];
 
 export default function Preloader() {
   const [count, setCount] = useState(0);
@@ -57,7 +57,7 @@ export default function Preloader() {
         >
           <div className="pl-top">
             <span>Naushad Virani Pictures</span>
-            <span>Desi wedding photography</span>
+            <span>Wedding &amp; event photography</span>
           </div>
           <div className="pl-word" aria-hidden="true">
             <AnimatePresence mode="popLayout">

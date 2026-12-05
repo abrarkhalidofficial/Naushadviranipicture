@@ -76,13 +76,13 @@ export default function Hero() {
         <div className="hero-gl" ref={gl} />
         <div className="hero-shade" />
 
-        <p className="hero-line hero-fade">Desi wedding photography that turns fleeting moments, family bonds and shared laughter into memories you keep forever.</p>
+        <p className="hero-line hero-fade">Wedding and event photography for every culture, turning fleeting moments, family bonds and shared laughter into memories you keep forever.</p>
 
         <div className="hero-badge hero-fade">
           <div className="avatars">
             {[12, 27, 34].map((n) => <img key={n} src={thumb(n)} alt="" />)}
           </div>
-          <span>Nikah · Mehndi · Walima</span>
+          <span>Weddings · Events · Festivals</span>
         </div>
 
         <div className="hero-brand">

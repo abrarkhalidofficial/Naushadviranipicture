@@ -56,10 +56,10 @@ export default function Statement() {
         <div className="about-copy">
           <p className="label"><span className="dot" />Meet the photographer</p>
           <h3 className="about-title">Hi, I'm <em>Naushad Virani</em></h3>
-          <p>Every frame we make is more than a picture. It is the quiet before <em>Qubool Hai</em>, the dupatta reveal, the hugs after, and the dance floor at midnight, captured honestly, without stiff poses or rushing.</p>
+          <p>Every frame we make is more than a picture. It is the quiet before the vows, whether it is <em>Qubool Hai</em>, the pheras or <em>I do</em>, the first look, the hugs after, and the dance floor at midnight, captured honestly, without stiff poses or rushing.</p>
           <ul className="about-chips">
             <li>Based in Atlanta</li>
-            <li>Nikah to Walima</li>
+            <li>Every culture welcome</li>
             <li>Colour &amp; B/W</li>
           </ul>
           <div className="about-actions">
@@ -70,7 +70,7 @@ export default function Statement() {
       </div>
 
       <Marquee className="ticker" speed={40}>
-        {['Nikah', 'Mehndi', 'Baraat', 'Walima', 'White Weddings', 'Family Events'].map((t) => <span key={t}>✦ {t}</span>)}
+        {['Weddings', 'Nikah', 'Hindu Weddings', 'Sikh Weddings', 'Church Weddings', 'Engagements', 'Baby Showers', 'Eid', 'Diwali', 'Family Events'].map((t) => <span key={t}>✦ {t}</span>)}
       </Marquee>
     </section>
   );

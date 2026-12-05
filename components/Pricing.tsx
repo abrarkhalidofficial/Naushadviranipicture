@@ -6,8 +6,6 @@ import Magnetic from './Magnetic';
 type Plan = {
   name: string;
   tag: string;
-  price: string;
-  unit: string;
   intro: string;
   points: string[];
   featured?: boolean;
@@ -18,49 +16,43 @@ type Plan = {
 // Edit prices and details here.
 const PLANS: Plan[] = [
   {
-    name: 'Baby Shower & Events',
+    name: 'Events & Celebrations',
     tag: 'Family events',
-    price: '$1,500',
-    unit: 'per event',
-    intro: 'Baby showers, engagements, birthdays and family get-togethers, photographed calmly and beautifully.',
+    intro: 'Baby showers, birthdays, anniversaries, Eid, Diwali and family get-togethers, photographed calmly and beautifully.',
     points: [
       'Up to 5 hours of coverage (for example 10am to 3pm)',
       'Every photo hand-edited',
       'All photos in high resolution',
     ],
-    cta: 'Book this package',
-    msg: "Hi Naushad Virani Pictures! I'm interested in the Baby Shower & Events package ($1,500). My date and venue: ",
+    cta: 'Get a quote',
+    msg: "Hi Naushad Virani Pictures! I'd like a quote for the Events & Celebrations package. My event, date and venue: ",
   },
   {
     name: 'Wedding Day',
     tag: 'Signature',
-    price: '$3,100',
-    unit: 'per wedding day',
-    intro: 'Your big day told like a film, from getting ready to the Baraat, by two photographers.',
+    intro: 'Your big day told like a film, from getting ready to the grand entrance, by two photographers.',
     points: [
       'Two photographers',
-      'Coverage up to the Baraat',
+      'Coverage up to the Baraat or grand entrance',
       'One wedding album, 20 sheets',
       'Every photo hand-edited, in high resolution',
       'Photography only',
     ],
     featured: true,
-    cta: 'Book the wedding package',
-    msg: "Hi Naushad Virani Pictures! I'm interested in the Wedding Day package ($3,100). My wedding date and venue: ",
+    cta: 'Get a wedding quote',
+    msg: "Hi Naushad Virani Pictures! I'd like a quote for the Wedding Day package. My wedding date, venue and ceremony: ",
   },
   {
-    name: 'Full Wedding',
+    name: 'Multi-Day Wedding',
     tag: 'Made for you',
-    price: 'Custom',
-    unit: 'quotation',
-    intro: 'Mehndi, Nikah, Baraat and Walima, or a multi-day celebration. We plan it around your events.',
+    intro: 'Mehndi, Haldi, Sangeet, the ceremony and the reception, or any mix of events. We plan it around your celebration.',
     points: [
       'Coverage for every function you need',
       'Extra hours, photographers or albums',
       'Destination and travel weddings',
       'A quotation made for your plans',
     ],
-    cta: 'Get a quotation',
+    cta: 'Plan my wedding',
     msg: "Hi Naushad Virani Pictures! I'd like a custom quotation. My events, dates and venue: ",
   },
 ];
@@ -72,8 +64,8 @@ export default function Pricing() {
     <section className="pricing" id="pricing">
       <div className="pr-head">
         <p className="label"><span className="dot" />Pricing</p>
-        <h2 className="title">Simple packages,<br /><em>beautiful photos</em></h2>
-        <p className="pr-sub">Clear prices for Atlanta and nearby. Travelling further? Message us and we will add travel to your quotation.</p>
+        <h2 className="title">Packages for<br /><em>every celebration</em></h2>
+        <p className="pr-sub">Every celebration is different. Pick what fits, send us your date and we will reply with a quote made for you. Based in Atlanta, happy to travel.</p>
       </div>
 
       <div className="pr-grid">
@@ -91,13 +83,6 @@ export default function Pricing() {
               <span className="pr-tag">{p.tag}</span>
               <h3 className="pr-name">{p.name}</h3>
             </div>
-            <p className="pr-price">
-              <motion.span
-                initial={{ y: '100%' }} whileInView={{ y: '0%' }} viewport={{ once: true }}
-                transition={{ delay: 0.25 + i * 0.12, duration: 1, ease }}
-              >{p.price}</motion.span>
-            </p>
-            <p className="pr-unit">{p.unit}</p>
             <p className="pr-intro">{p.intro}</p>
             <ul className="pr-list">
               {p.points.map((pt) => <li key={pt}><i aria-hidden="true">✦</i>{pt}</li>)}

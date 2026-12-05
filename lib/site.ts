@@ -8,7 +8,7 @@ export const full = (n: number | string) => asset(`/images/full/nvp-${String(n).
 export const PHONE_DISPLAY = '+1 (770) 878-2506';
 export const WA_NUMBER = '17708782506';
 export const WA = `https://wa.me/${WA_NUMBER}`;
-export const WA_BOOK = `${WA}?text=${encodeURIComponent("Hi Naushad Virani Pictures! I'd like to book / check availability for my wedding.")}`;
+export const WA_BOOK = `${WA}?text=${encodeURIComponent("Hi Naushad Virani Pictures! I'd like to book / check availability for my wedding or event.")}`;
 export const IG = 'https://instagram.com/naushadviranipictures';
 export const IG_DM = 'https://ig.me/m/naushadviranipictures';
 export const HANDLE = '@naushadviranipictures';

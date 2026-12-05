@@ -30,8 +30,8 @@ Then open http://localhost:3000
 - `public/images/full/` - big photos (about 1800px) opened in the lightbox
 - `public/images/thumbs/` - small photos (about 720px) shown on the page
 
-## Change prices
-Edit the `PLANS` list at the top of `components/Pricing.tsx`, then commit and push.
+## Change packages or events
+Edit the `PLANS` list at the top of `components/Pricing.tsx`. The events list lives in `lib/events.ts`. Then commit and push.
 
 ## Add a photo to the portfolio
 1. Save it as `nvp-61.jpg` in `public/images/full/` (about 1800px) and a smaller copy with the same name in `public/images/thumbs/` (about 720px).

@@ -4,15 +4,16 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { thumb } from '@/lib/site';
 import { isTouch } from '@/lib/motion';
+import { EVENT_GROUPS } from '@/lib/events';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const LIST = [
-  { name: 'Nikah', img: 10, note: 'Vows, signatures and the first look' },
-  { name: 'Mehndi', img: 36, note: 'Colour, henna and the dance floor' },
-  { name: 'Baraat', img: 28, note: 'Grand entrances and groom portraits' },
-  { name: 'Walima', img: 53, note: 'Elegant couple and family portraits' },
-  { name: 'White Weddings', img: 34, note: 'Gowns, lakesides and the aisle' },
+  { name: 'Weddings', img: 10, note: 'Nikah, Hindu, Sikh, Christian, civil and interfaith ceremonies' },
+  { name: 'Mehndi, Haldi & Sangeet', img: 36, note: 'Colour, henna, music and the dance floor' },
+  { name: 'Baraat & Receptions', img: 28, note: 'Grand entrances, Walima and reception nights' },
+  { name: 'Engagements & Couples', img: 53, note: 'Proposals, engagement parties and couple portraits' },
+  { name: 'White Weddings', img: 34, note: 'Gowns, churches, lakesides and the aisle' },
   { name: 'Details & Decor', img: 48, note: 'Stage, signage and every little touch' },
 ];
 
@@ -41,8 +42,8 @@ export default function Services() {
       <div className="svc-inner">
         <div className="svc-head">
           <p className="label light"><span className="dot" />What we shoot</p>
-          <h2 className="title">Every function,<br /><em>its own chapter.</em></h2>
-          <p className="svc-text">Every function has its own colour, rhythm and emotion. We shoot each one like its own story.</p>
+          <h2 className="title">Every culture,<br /><em>every celebration.</em></h2>
+          <p className="svc-text">Muslim, Hindu, Sikh, Christian or a beautiful mix: every tradition has its own colour, rhythm and emotion. We shoot each one like its own story.</p>
         </div>
         <ul className="svc-list" onPointerLeave={() => setActive(-1)}>
           {LIST.map((s, i) => (
@@ -57,6 +58,19 @@ export default function Services() {
             </li>
           ))}
         </ul>
+
+        <div className="svc-events">
+          <p className="svc-events-title">All the events we photograph</p>
+          <div className="svc-groups">
+            {EVENT_GROUPS.map((g) => (
+              <div key={g.title} className="svc-group">
+                <p className="svc-group-title">{g.title}</p>
+                <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <a href="#contact" className="svc-events-cta">Don't see your event? Ask us <span>↗</span></a>
+        </div>
       </div>
       <div className={`svc-float ${active >= 0 ? 'show' : ''}`} ref={float} aria-hidden="true">
         <div className="svc-float-inner">

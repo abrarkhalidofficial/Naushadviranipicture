@@ -39,7 +39,7 @@ export default function Bento() {
             {[3, 9, 38].map((n) => <img key={n} src={thumb(n)} alt="" loading="lazy" />)}
           </div>
           <p className="stat stat-word">One <em>team</em></p>
-          <p className="small">Nikah, Mehndi, Baraat, Walima and white weddings, all covered by one team with one consistent look.</p>
+          <p className="small">Weddings of every culture, engagements, baby showers and festivals, all covered by one team with one consistent look.</p>
         </Tilt>
         <Tilt className="b-mosaic">
           {[1, 5, 13, 17, 22, 37, 46, 50, 59].map((n, i) => (

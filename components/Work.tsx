@@ -11,7 +11,7 @@ const ITEMS = [
   { n: 31, t: 'White gown edit', e: 'White Wedding' },
   { n: 15, t: 'The dupatta reveal', e: 'Nikah' },
   { n: 27, t: 'Groom energy', e: 'Nikah' },
-  { n: 54, t: 'Editorial, but make it desi', e: 'Mehndi' },
+  { n: 54, t: 'Editorial meets tradition', e: 'Mehndi' },
   { n: 56, t: 'Down the aisle', e: 'White Wedding' },
   { n: 10, t: 'The nath moment', e: 'Nikah' },
 ];
