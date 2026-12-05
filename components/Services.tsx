@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { thumb } from '@/lib/site';
 import { isTouch } from '@/lib/motion';
-import { EVENT_GROUPS } from '@/lib/events';
+import EventsExplorer from './EventsExplorer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,18 +59,7 @@ export default function Services() {
           ))}
         </ul>
 
-        <div className="svc-events">
-          <p className="svc-events-title">All the events we photograph</p>
-          <div className="svc-groups">
-            {EVENT_GROUPS.map((g) => (
-              <div key={g.title} className="svc-group">
-                <p className="svc-group-title">{g.title}</p>
-                <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-          <a href="#contact" className="svc-events-cta">Don't see your event? Ask us <span>↗</span></a>
-        </div>
+        <EventsExplorer />
       </div>
       <div className={`svc-float ${active >= 0 ? 'show' : ''}`} ref={float} aria-hidden="true">
         <div className="svc-float-inner">
